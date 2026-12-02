@@ -1,3 +1,4 @@
 const LocalLeaderstats = {}
 
-type LocalLeaderstatsHandle<T> = {}
+
+return LocalLeaderstats
