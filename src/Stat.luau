@@ -62,3 +62,4 @@ do -- int stat
 		return setmetatable(base, IntStatHandle)
 	end
 end
+return Stat
