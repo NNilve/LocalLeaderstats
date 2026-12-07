@@ -55,7 +55,7 @@ function BaseStatHandle._destroyStats<T, V>(self: StatHandle<T, V>): ()
 	
 end
 
-function BaseStatHandle._createValueObject<T, V>(self: StatHandle<T, V>, player: Player): V
+function BaseStatHandle._createValueObject<T, V>(self: StatHandle<T, V>, player: Player): V?
 	error("must be implemented by child class")
 end
 
