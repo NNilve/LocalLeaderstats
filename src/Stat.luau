@@ -2,7 +2,7 @@
 const Players = game:GetService("Players")
 
 const BaseStatHandle = {}
-BaseStatHandle.__index = {}
+BaseStatHandle.__index = BaseStatHandle
 
 const GetLeaderstatsFolder = require("./GetLeaderstatsFolder")
 
