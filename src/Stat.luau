@@ -4,6 +4,8 @@ const Players = game:GetService("Players")
 const BaseStatHandle = {}
 BaseStatHandle.__index = {}
 
+const GetLeaderstatsFolder = require("./GetLeaderstatsFolder")
+
 export type BaseConfig = {
 	DisplayName: string, -- the column name displayed to client
 	Priority: number?,
@@ -42,6 +44,22 @@ const function CreateBaseStatHandle<T, V>(baseconfig: BaseConfig, default: (Play
 	}, BaseStatHandle)
 end
 
+const function AddValueChildObject(valueObject: ValueBase, priority: number?, isPrimary: boolean?)
+	if isPrimary ~= nil then
+		const isPrimaryValue = Instance.new("BoolValue")
+		isPrimaryValue.Name = "IsPrimary"
+		isPrimaryValue.Value = if isPrimary then true else false
+		isPrimaryValue.Parent = valueObject
+	end
+	if priority ~= nil then
+		const priorityValue = Instance.new("NumberValue")
+		priorityValue.Name = "Priority"
+		priorityValue.Value = priority
+		priorityValue.Parent = valueObject
+	end
+
+end
+
 function BaseStatHandle.SetPlayer<T, V>(self: StatHandle<T, V>, player: Player, value: T): ()
 end
 
@@ -69,7 +87,20 @@ const Stat = {}
 do -- string stat
 	const StringStatHandle = setmetatable({}, {__index = BaseStatHandle})
 	StringStatHandle.__index = StringStatHandle
-	export type StringStatHandle<T> = setmetatable<StatHandle<T, StringValue>, typeof(StringStatHandle)>
+	export type StringStatHandle<T> = setmetatable<StatHandleData<T, StringValue>, typeof(StringStatHandle)>
+
+	function StringStatHandle._createValueObject<T>(self: StringStatHandle<T>, player: Player): StringValue?
+		const leaderstatsFolder = GetLeaderstatsFolder(player)
+		if not leaderstatsFolder then 
+			return nil
+		end
+
+		const stringValue = Instance.new("StringValue")
+		stringValue.Name = self.DisplayName
+		AddValueChildObject(stringValue, self.Priority, self.IsPrimary)
+		stringValue.Parent = leaderstatsFolder
+		return stringValue
+	end
 
 	function Stat.String<T>(baseconfig: BaseConfig, typeconfig: {
 		read Default: (Player) -> T
@@ -77,11 +108,26 @@ do -- string stat
 		const base = CreateBaseStatHandle(baseconfig, typeconfig.Default) :: StatHandle<T, StringValue>
 		return setmetatable(base, StringStatHandle)
 	end
+
 end
 do -- number 
 	const NumberStatHandle = setmetatable({}, {__index = BaseStatHandle})
 	NumberStatHandle.__index = NumberStatHandle
-	export type NumberStatHandle = setmetatable<StatHandle<number, NumberValue>, typeof(NumberStatHandle)>
+	export type NumberStatHandle = setmetatable<StatHandleData<number, NumberValue>, typeof(NumberStatHandle)>
+
+	function NumberStatHandle._createValueObject(self: NumberStatHandle, player: Player): NumberValue?
+		const leaderstatsFolder = GetLeaderstatsFolder(player)
+		if not leaderstatsFolder then 
+			return nil
+		end
+
+		const numberValue = Instance.new("NumberValue")
+		numberValue.Name = self.DisplayName
+		AddValueChildObject(numberValue, self.Priority, self.IsPrimary)
+		numberValue.Parent = leaderstatsFolder
+		return numberValue
+	end
+
 	function Stat.Number(baseconfig: BaseConfig, typeconfig: {
 		read Default: (Player) -> number
 	}): NumberStatHandle
@@ -92,8 +138,21 @@ end
 do -- int stat
 	const IntStatHandle = setmetatable({}, {__index = BaseStatHandle})
 	IntStatHandle.__index = IntStatHandle
-	export type IntStatHandle = setmetatable<StatHandle<number, IntValue>, typeof(IntStatHandle)>
+	export type IntStatHandle = setmetatable<StatHandleData<number, IntValue>, typeof(IntStatHandle)>
+	
+	function IntStatHandle._createValueObject(self: IntStatHandle, player: Player): IntValue?
+		const leaderstatsFolder = GetLeaderstatsFolder(player)
+		if not leaderstatsFolder then 
+			return nil
+		end
 
+		const intValue = Instance.new("IntValue")
+		intValue.Name = self.DisplayName
+		AddValueChildObject(intValue, self.Priority, self.IsPrimary)
+		intValue.Parent = leaderstatsFolder
+		return intValue
+	end
+	
 	function Stat.Int(baseconfig: BaseConfig, typeconfig: {
 		read Default: (Player) -> number
 	}): IntStatHandle
