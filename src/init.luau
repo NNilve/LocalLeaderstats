@@ -11,8 +11,6 @@ function LocalLeaderstats.DisplayStats(...: StatHandle<unknown>)
     print("displaying stats: ", ...)
 end
 
-Players.PlayerRemoving:Connect(function(player: Player)
-    LeaderstatsFolder[player] = nil
-end)
+
 
 return LocalLeaderstats

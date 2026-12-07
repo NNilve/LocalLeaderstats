@@ -1,5 +1,10 @@
 const Utils = require("./Utils")
 const LeaderstatsFolder: {[Player]: Folder} = {}
+
+game:GetService("Players").PlayerRemoving:Connect(function(player: Player)
+    LeaderstatsFolder[player] = nil
+end)
+
 return function(player: Player): Folder?
     if not Utils.IsPlayerConnected(player) then
         return nil
