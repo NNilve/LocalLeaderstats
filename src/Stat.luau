@@ -1,4 +1,6 @@
 --!strict
+const Players = game:GetService("Players")
+
 const BaseStatHandle = {}
 BaseStatHandle.__index = {}
 
@@ -7,22 +9,47 @@ export type BaseConfig = {
 	Priority: number?,
 	IsPrimary: boolean?,
 }
-export type StatHandle<T> = setmetatable<{
+export type StatHandle<T, V=ValueBase> = setmetatable<{
 	SavedStats: {[Player]: T},
 	DisplayName: string,
 	Priority: number?,
-	IsPrimary: boolean?
+	IsPrimary: boolean?,
+
+	PlayerAddedConnection: RBXScriptConnection,
+	PlayerRemovingConnection: RBXScriptConnection,
 }, typeof(BaseStatHandle)>
 
-const function CreateBaseStatHandle<T>(baseconfig: BaseConfig): StatHandle<T>
+const function CreateBaseStatHandle<T, V>(baseconfig: BaseConfig): StatHandle<T, V>
+	const savedStats: {[Player]: T} = {}}
 	return setmetatable({
-		SavedStats = {},
+		SavedStats = savedStats,
 		DisplayName = baseconfig.DisplayName,
 		Priority = baseconfig.Priority,
-		IsPrimary = baseconfig.IsPrimary
+		IsPrimary = baseconfig.IsPrimary,
+		PlayerAddedConnection = Players.PlayerAdded:Connect(function(player: Player)
+			-- if displaying, create value objects with default. if not, nothing to do
+		end),
+		PlayerRemovingConnection = Players.PlayerRemoving:Connect(function(player: Player)
+			savedStats[player] = nil
+		end)
 	}, BaseStatHandle)
 end
 
+function BaseStatHandle.SetPlayer<T>(self: StatHandle<T>, player: Player, value: T)
+
+end
+
+function BaseStatHandle.ResetPlayer<T>(self: StatHandle<T>, player: Player)
+
+end
+
+function BaseStatHandle._displayStats<T>(self: StatHandle<T>)
+
+end
+
+function BaseStatHandle._destroyStats<T>(self: StatHandle<T>)
+
+end
 
 const Stat = {}
 do -- string stat
