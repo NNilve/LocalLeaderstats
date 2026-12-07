@@ -102,6 +102,10 @@ do -- string stat
 		return stringValue
 	end
 
+	function StringStatHandle._destroyValueObject<T>(self: StringStatHandle<T>, value: StringValue)
+		value:Destroy()
+	end
+
 	function Stat.String<T>(baseconfig: BaseConfig, typeconfig: {
 		read Default: (Player) -> T
 	}): StringStatHandle<T>
@@ -128,6 +132,10 @@ do -- number
 		return numberValue
 	end
 
+	function NumberStatHandle._destroyValueObject(self: NumberStatHandle, value: NumberValue)
+		value:Destroy()
+	end
+
 	function Stat.Number(baseconfig: BaseConfig, typeconfig: {
 		read Default: (Player) -> number
 	}): NumberStatHandle
@@ -152,7 +160,11 @@ do -- int stat
 		intValue.Parent = leaderstatsFolder
 		return intValue
 	end
-	
+
+	function IntStatHandle._destroyValueObject(self: IntStatHandle, value: IntValue)
+		value:Destroy()
+	end
+
 	function Stat.Int(baseconfig: BaseConfig, typeconfig: {
 		read Default: (Player) -> number
 	}): IntStatHandle
