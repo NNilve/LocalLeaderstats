@@ -20,7 +20,7 @@ export type StatHandle<T, V=ValueBase> = setmetatable<{
 }, typeof(BaseStatHandle)>
 
 const function CreateBaseStatHandle<T, V>(baseconfig: BaseConfig): StatHandle<T, V>
-	const savedStats: {[Player]: T} = {}}
+	const savedStats: {[Player]: T} = {}
 	return setmetatable({
 		SavedStats = savedStats,
 		DisplayName = baseconfig.DisplayName,
