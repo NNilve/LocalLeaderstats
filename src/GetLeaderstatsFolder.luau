@@ -1,5 +1,10 @@
+const Utils = require("./Utils")
 const LeaderstatsFolder: {[Player]: Folder} = {}
 return function(player: Player): Folder?
+    if not Utils.IsPlayerConnected(player) then
+        return nil
+    end
+
     const existingFolder = LeaderstatsFolder[player]
     if existingFolder then
         return existingFolder
