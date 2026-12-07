@@ -9,7 +9,7 @@ export type BaseConfig = {
 	Priority: number?,
 	IsPrimary: boolean?,
 }
-export type StatHandle<T, V=ValueBase> = setmetatable<{
+export type StatHandleData<T, V=ValueBase> = {
 	read SavedStats: {[Player]: T},
 	read DisplayName: string,
 	read Priority: number?,
@@ -20,7 +20,9 @@ export type StatHandle<T, V=ValueBase> = setmetatable<{
 
 	PlayerAddedConnection: RBXScriptConnection,
 	PlayerRemovingConnection: RBXScriptConnection,
-}, typeof(BaseStatHandle)>
+}
+
+export type StatHandle<T, V=ValueBase> = setmetatable<StatHandleData<T, V>, typeof(BaseStatHandle)>
 
 const function CreateBaseStatHandle<T, V>(baseconfig: BaseConfig, default: (Player) -> T): StatHandle<T, V>
 	const savedStats: {[Player]: T} = {}
