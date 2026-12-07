@@ -1,20 +1,5 @@
 const Players = game:GetService("Players")
 
-const LeaderstatsFolder: {[Player]: Folder} = {}
-const function GetLeaderstatsFolder(player: Player): Folder
-    const existingFolder = LeaderstatsFolder[player]
-    if existingFolder then
-        return existingFolder
-    end
-
-    const new = Instance.new("Folder")
-    new.Name = "leaderstats"
-    new.Parent = player
-
-    LeaderstatsFolder[player] = new
-    return new
-end
-
 
 const LocalLeaderstats = {}
 const Stat = require("@self/Stat")
