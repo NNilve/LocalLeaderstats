@@ -79,6 +79,10 @@ function BaseStatHandle._createValueObject<T, V>(self: StatHandle<T, V>, player:
 	error("must be implemented by child class")
 end
 
+function BaseStatHandle._setValueObject<T, V>(self: StatHandle<T, V>, valueObject: V, value: T): ()
+	error("must be implemented by child class")
+end
+
 function BaseStatHandle._destroyValueObject<T, V>(self: StatHandle<T, V>, valueObject: V): ()
 	error("must be implemented by child class")
 end
@@ -106,6 +110,10 @@ do -- string stat
 		value:Destroy()
 	end
 
+	function StringStatHandle._setValueObject<T>(self: StringStatHandle<T>, valueObject: StringValue, value: T): ()
+		valueObject.Value = value
+	end
+
 	function Stat.String<T>(baseconfig: BaseConfig, typeconfig: {
 		read Default: (Player) -> T
 	}): StringStatHandle<T>
@@ -130,6 +138,10 @@ do -- number
 		AddValueChildObject(numberValue, self.Priority, self.IsPrimary)
 		numberValue.Parent = leaderstatsFolder
 		return numberValue
+	end
+
+	function NumberStatHandle._setValueObject(self: NumberStatHandle, valueObject: NumberValue, value: number): ()
+		valueObject.Value = value
 	end
 
 	function NumberStatHandle._destroyValueObject(self: NumberStatHandle, value: NumberValue)
@@ -159,6 +171,10 @@ do -- int stat
 		AddValueChildObject(intValue, self.Priority, self.IsPrimary)
 		intValue.Parent = leaderstatsFolder
 		return intValue
+	end
+
+	function IntStatHandle._setValueObject(self: IntStatHandle, valueObject: IntValue, value: number): ()
+		valueObject.Value = value
 	end
 
 	function IntStatHandle._destroyValueObject(self: IntStatHandle, value: IntValue)
