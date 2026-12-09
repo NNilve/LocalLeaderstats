@@ -60,11 +60,34 @@ const function AddValueChildObject(valueObject: ValueBase, priority: number?, is
 
 end
 
-function BaseStatHandle.SetPlayer<T, V>(self: StatHandle<T, V>, player: Player, value: T): ()
+function BaseStatHandle.Set<T, V>(self: StatHandle<T, V>, player: Player, value: T): ()
+	self.SavedStats[player] = value
+
+	const valueObjectsDisplayed = self.ValueObjectsDisplayed
+	if not valueObjectsDisplayed then -- it's normal control flow, not exception
+		return
+	end
+	const valueObject = valueObjectsDisplayed[player]
+	if not valueObject then
+		return
+	end
+
+	self._setValueObject(self, valueObject, value)
 end
 
-function BaseStatHandle.ResetPlayer<T, V>(self: StatHandle<T, V>, player: Player): ()
+function BaseStatHandle.Reset<T, V>(self: StatHandle<T, V>, player: Player): ()
+	self.SavedStats[player] = nil
+	
+	const valueObjectsDisplayed = self.ValueObjectsDisplayed
+	if not valueObjectsDisplayed then -- it's normal control flow, not exception
+		return
+	end
+	const valueObject = valueObjectsDisplayed[player]
+	if not valueObject then
+		return
+	end
 
+	self._setValueObject(self, valueObject, self.Default(player))
 end
 
 function BaseStatHandle._displayStats<T, V>(self: StatHandle<T, V>): ()
