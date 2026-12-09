@@ -28,20 +28,23 @@ export type StatHandle<T, V=ValueBase> = setmetatable<StatHandleData<T, V>, type
 
 const function CreateBaseStatHandle<T, V>(baseconfig: BaseConfig, default: (Player) -> T): StatHandle<T, V>
 	const savedStats: {[Player]: T} = {}
-	return setmetatable({
+	local self: StatHandle<T, V>
+	local handle: StatHandle<T, V> = setmetatable({
 		SavedStats = savedStats,
 		DisplayName = baseconfig.DisplayName,
 		Priority = baseconfig.Priority,
 		IsPrimary = baseconfig.IsPrimary,
 		Default = default,
-		ValueObjectsDisplayed = {},
+		ValueObjectsDisplayed = nil,
 		PlayerAddedConnection = Players.PlayerAdded:Connect(function(player: Player)
-			-- if displaying, create value objects with default. if not, nothing to do
+			self:_createPlayerValueObject(player)
 		end),
 		PlayerRemovingConnection = Players.PlayerRemoving:Connect(function(player: Player)
 			savedStats[player] = nil
 		end)
 	}, BaseStatHandle)
+	self = handle
+	return handle
 end
 
 const function AddValueChildObject(valueObject: ValueBase, priority: number?, isPrimary: boolean?)
