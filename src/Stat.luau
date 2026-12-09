@@ -90,20 +90,29 @@ function BaseStatHandle.Reset<T, V>(self: StatHandle<T, V>, player: Player): ()
 	self._setValueObject(self, valueObject, self.Default(player))
 end
 
+function BaseStatHandle._createPlayerValueObject<T,V>(self: StatHandle<T,V>, player: Player): V?
+	const valueObjectsDisplayed = self.ValueObjectsDisplayed
+	if valueObjectsDisplayed == nil then
+		return nil
+	end
+
+	const valueObject = self._createValueObject(self, player)
+	if valueObject then
+		valueObjectsDisplayed[player] = valueObject
+		self:_setValueObject(valueObject, self.SavedStats[player] or self.Default(player))
+		return valueObject
+	end
+	return nil
+end
+
 function BaseStatHandle._displayStats<T, V>(self: StatHandle<T, V>): ()
 	if self.ValueObjectsDisplayed then
 		return -- already displayed
 	end
-	const valueObjects: {[Player]: V} = {}
+	self.ValueObjectsDisplayed = {}
 	for _, player in ipairs(Players:GetPlayers()) do
-		const valueObject = self._createValueObject(self, player)
-		if valueObject then
-			valueObjects[player] = valueObject
-			const displayedValue = self.SavedStats[player] or self.Default(player)
-			self:_setValueObject(valueObject, displayedValue)
-		end
+		self:_createPlayerValueObject(player)
 	end
-		
 end
 
 function BaseStatHandle._destroyStats<T, V>(self: setmetatable<StatHandleData<T, V>, typeof(BaseStatHandle)>): ()
