@@ -18,7 +18,7 @@ function LocalLeaderstats.DisplayStats(...: StatHandle<unknown>): ()
         handle:_displayStats()
     end
 end
-
+LocalLeaderstats.Stat = Stat
 
 
 return LocalLeaderstats
