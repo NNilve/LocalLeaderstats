@@ -10,5 +10,5 @@ license = "MIT"
 realm = "shared"
 registry = "https://github.com/UpliftGames/wally-index"
 repository = "https://github.com/NNilve/LocalLeaderstats"
-
+exclude = [".vscode", "README.md", "rokit.toml", "selene.toml"]
 [dependencies]
