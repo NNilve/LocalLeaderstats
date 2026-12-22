@@ -1,5 +1,5 @@
 [package]
-name = "nnilve/LocalLeaderstats"
+name = "nnilve/localleaderstats"
 description = """
 Leaderstats locally in client.
 Make sure you remove leaderstats access from other parts in game.
