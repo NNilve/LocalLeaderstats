@@ -1,7 +1,14 @@
 [package]
 name = "NNilve/LocalLeaderstats"
+description = """
+Leaderstats locally in client.
+Make sure you remove leaderstats access from other parts in game.
+No AI was used when creating this module!
+"""
 version = "0.1.0"
-registry = "https://github.com/UpliftGames/wally-index"
+license = "MIT"
 realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+repository = "https://github.com/NNilve/LocalLeaderstats"
 
 [dependencies]
